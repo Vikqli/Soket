@@ -46,7 +46,7 @@ class BroadcastServer:
         if self.admin is None:
             self.admin = client_socket
             role = "АДМИНИСТРАТОР"
-            client_socket.send("Ты админ, поздравляем! Ты модешь писать...".encode('utf-8'))
+            client_socket.send("Ты админ, поздравляем! Ты можешь писать...".encode('utf-8'))
         else:
             role = "ОБЫЧНЫЙ КЛИЕНТ"
             client_socket.send("Ты клиент, ты только получаешь уведомления".encode('utf-8'))
@@ -64,7 +64,7 @@ class BroadcastServer:
                     client_socket.send("Ты не можешь писать...".encode('utf-8'))
                     print(f"обычный клиент {client_address} хотел отправить сообщение")
         except (socket.error, ConnectionResetError):
-            print(f"клиент {client_address} отключиося")
+            print(f"клиент {client_address} отключился")
         finally:
             if client_socket in self.clients:
                 self.clients.remove(client_socket)
